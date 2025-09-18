@@ -110,25 +110,6 @@ def wadi():
 
     return train_data, test_data, train_labels, test_labels
 
-def esa():
-    dataset_folder = os.path.join('data/', 'esa')
-    train_data = pd.read_csv(os.path.join(dataset_folder, 'esa_train.csv'))
-    train_data = np.array(train_data.set_index('datetime'))
-    print(train_data.shape)
-    test_data = pd.read_csv(os.path.join(dataset_folder, 'esa_test.csv'))
-    test_data = np.array(test_data.set_index('datetime'))
-    print(test_data.shape)
-    train_labels = pd.read_csv(os.path.join(dataset_folder, 'esa_train_labels.csv'))
-    train_labels = np.array(train_labels.set_index('datetime'))
-
-    test_labels = pd.read_csv(os.path.join(dataset_folder, 'esa_test_labels.csv'))  
-    test_labels = np.array(test_labels.set_index('datetime'))
-
-    print(test_data.shape)
-    train_data, test_data = norm(train_data, test_data)
-
-    return train_data, test_data, train_labels, test_labels
-
 
 # Extract datasets processed by salesforce-merlion such as IOpsCompetition, UCR, NAB, SWaT, WADI, SMAP, etc.
 def other_datasets(time_series, meta_data):

@@ -245,18 +245,3 @@ def get_radius(dist: torch.Tensor, nu: float):
     """Optimally solve for radius R via the (1-nu)-quantile of distances."""
     dist = dist.reshape(-1)
     return np.quantile(dist.clone().data.cpu().numpy(), 1 - nu)
-
-def gradient_based_dynamic_weighting(model, corr_loss, var_loss):
-    
-    corr_gradient = torch.autograd.grad(corr_loss, model.parameters(), create_graph=True)[0]
-    var_gradient = torch.autograd.grad(var_loss, model.projection_head.parameters(), create_graph=True)[0]
-    gradiant_avg = (corr_gradient + var_gradient ) / 2.0
-
-    aplha_linear = gradiant_avg.norm().detach() / corr_gradient.norm().detach()  
-    beta_linear =  gradiant_avg.norm().detach() / var_gradient.norm().detach() 
-
-
-    aplha = aplha_linear 
-    beta = beta_linear 
-
-    return aplha, beta
